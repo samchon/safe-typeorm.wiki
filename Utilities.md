@@ -1,4 +1,5 @@
-## Model
 ## EncryptedColumn
+## EntityUtil
+## Paginator
 ## Password
 ## SnakeCaseStrategy
