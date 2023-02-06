@@ -19,7 +19,7 @@
 ## Insertions
   - [initialize](Insertions)
   - [InsertCollection](Insertions#insertcollection)
-  - [EntityUtil](Utilities#entityutil)
+  - [EntityUtil](Insertions#entityutil)
 
 ## Utilities
   - [EncryptedColumn](Utilities#encryptedcolumn)
