@@ -239,8 +239,8 @@ import safe from "safe-typeorm";
 @orm.Entity()
 export class BbsArticle extends safe.Model {
     @safe.Has.OneToMany(
-        () => BbsArticleComment, 
-        (comment) => comment.article
+        () => BbsArticleComment, // child entity
+        (comment) => comment.article // accessor from child
     )
     public readonly comments!: safe.Has.OneToMany<BbsArticleComment>;
 
@@ -254,6 +254,31 @@ export class BbsArticle extends safe.Model {
 }
 ```
 
+When defining 1: N has relationship, you should input 2 or 3 parameters into `Has.OneToMany()` decorator function. Also, its property type declaration requires only one generic argument `Target` like below:
+
+  - Decorator function
+    - `target`: function returning target ORM entity class
+    - `reverse`: accessor from child entity
+    - `comparator?`: comparator function for sorting
+  - Type declaration
+    - `Target`: target entity type
+
+```typescript
+const article: BbsArticle;
+
+// GET CHILDREN ENTITIES
+const comments: BbsArticleComment[] = await article.comments.get();
+const contents: BbsArticleContent[] = await article.contents.get();
+
+// SET CHILDREN ENTITIES
+await article.comments.set(comments);
+await article.contents.set(contents);
+```
+
+After declaration, you can access to the children records by `get()` method. The `get()` is a type of singleton method that loading children records only one time by caching. In contrary, configuring children records by `set()` method is possible, too.
+
+For reference, above `contents` would be sorted by creation time when loading by `get()` method, because it has a comparator function. However, such sorting would not be automatically worked when you configure children records by `set()` method.
+
 
 
 
@@ -266,8 +291,8 @@ export class BbsArticleContent extends safe.Model {
     @safe.Has.ManyToMany(
         () => AttachmentFile, // target entity
         () => BbsArticleContentFile, // router entity
-        (router) => router.content, // accessor from router to currnet
         (router) => router.file, // accessor from router to target
+        (router) => router.content, // accessor from router to currnet
         (x, y) => x.router.sequence - y.router.sequence,
             // comparator for sorting
     )
@@ -307,6 +332,28 @@ export class BbsArticleContentFile extends safe.Model {
 }
 ```
 
+When defining M: N has relationship, you have to declare router entity class like above `BbsArticleContentFile`. After that, you should input 4 or 5 parameters into `Has.ManyToMany()` decorator function. Also, its property type declaration requires 2 generic arguments like below:
 
+  - Decorator functions
+    - `target`: function returning target ORM entity class
+    - `router`: function returning router ORM entity class
+    - `targetReverse`: accessor from router entity to target entity
+    - `myReverse`: accessor from router entity to current entity
+    - `comparator?`: comparator function for sorting
+  - Type declaration
+    - `Target`: target entity type
+    - `Router`: router entity type
 
+```typescript
+const content: BbsArticleContent;
 
+// GET CHILDREN ENTITIES
+const files: AttachmentFile[] = await content.files.get();
+
+// SET CHILDREN ENTITIES
+await content.files.set(files);
+```
+
+After declaration, you can access to the children records by `get()` method. The `get()` is a type of singleton method that loading children records only one time by caching. In contrary, configuring children records by `set()` method is possible, too.
+
+For reference, above `files` would be sorted by creation time when loading by `get()` method, because it has a comparator function. However, such sorting would not be automatically worked when you configure children records by `set()` method.
