@@ -19,11 +19,10 @@
 ## Insertions
   - [initialize](Insertions)
   - [InsertCollection](Insertions#insertcollection)
-  - [Transaction](Insertions#transaction)
+  - [EntityUtil](Utilities#entityutil)
 
 ## Utilities
   - [EncryptedColumn](Utilities#encryptedcolumn)
-  - [EntityUtil](Utilities#entityutil)
   - [Paginator](Utilities#paginator)
   - [Password](Utilities#password)
   - [SnakeCaseStrategy](Utilities#snakecasestrategy)
