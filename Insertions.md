@@ -52,6 +52,24 @@ function initialize_bbs_article(group: BbsGroup): BbsArticle {
 
 
 ## InsertCollection
+```typescript
+import * as orm from "typeorm";
+
+export class InsertCollection {
+    public execute(manager?: orm.EntityManager): Promise<void>;
+
+    public push<T extends object>(record: T, ignore?: string | boolean): T;
+    public push<T extends object>(records: T[], ignore?: string | boolean): T[];
+    public before(process: InsertCollection.Process): void;
+    public after(process: InsertCollection.Process): void;
+}
+export namespace InsertCollection {
+    export interface Process {
+        (manager: orm.EntityManager): Promise<any>;
+    }
+}
+```
+
 `InsertCollection` is an utility class supporting massive insertions.
 
 Also, when multiple table records are prepared at the same time, `InsertCollection` analyzes the dependency relationships of each table and automatically sorts the insertion order, so that there would not be any error due to the foreign key constraint.
