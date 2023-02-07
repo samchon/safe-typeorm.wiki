@@ -1,4 +1,3 @@
-## Preface
 Type safe relationship decorators.
 
 Relationship decorators of `safe-typeorm` is a little bit different with original `typeorm` (`anyorm`), and such different makes the unsafe `anyorm` to be the real `typeorm`. Let's see how relationship decorators of `safe-typeorm` is different with a demo ERD (Entity Relationshiop Diagram).
@@ -24,6 +23,7 @@ If you want to see detailed code of model classes, click one of below links:
     - [BbsArticleContentFile](https://github.com/samchon/safe-typeorm/blob/master/src/test/models/bbs/BbsArticleContentFile.ts)
     - [BbsCommentFile](https://github.com/samchon/safe-typeorm/blob/master/src/test/models/bbs/BbsCommentFile.ts)
 
+![Entity Relationship Diagram](https://raw.githubusercontent.com/samchon/safe-typeorm/master/assets/designs/entity-relationship-diagram.png)
 
 
 

@@ -17,7 +17,7 @@
   - [JsonSelectBuilder](Builders#jsonselectbuilder)
 
 ## Insertions
-  - [initialize](Insertions)
+  - [initialize](Insertions#initialize)
   - [InsertCollection](Insertions#insertcollection)
   - [EntityUtil](Insertions#entityutil)
 
@@ -26,3 +26,8 @@
   - [Paginator](Utilities#paginator)
   - [Password](Utilities#password)
   - [SnakeCaseStrategy](Utilities#snakecasestrategy)
+
+## Appendix
+  - [Typia](Appendix#typia)
+  - [Nestia](Appendix#nestia)
+  - [Reactia](Appendix#reactia)
