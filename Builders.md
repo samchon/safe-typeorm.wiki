@@ -106,7 +106,7 @@ export function demo_join_query_builder_onetime(
 
 With the `AppJoinBuilder` class, you can implement application level joining very easily. 
 
-Also, grammer of the `AppJoinBuilder` is exactly same with the `JoinQueryBuilder`. Therefore, you can swap `JoinQueryBuilder` and `AppJoinBuilder` very simply without any cost. Thus, you can just select one of them suitable for your case.
+Also, grammer of the `AppJoinBuilder` is almost same with the `JoinQueryBuilder`. Therefore, you can swap `JoinQueryBuilder` and `AppJoinBuilder` very simply without any cost. Thus, you can just select one of them suitable for your case.
 
 Below is entire code of above gif image:
 
@@ -134,7 +134,9 @@ export async function test_app_join_builder_initialize(
 }
 ```
 
-By the way, if you've determined to using only the `AppJoinBuilder`, you can configure it much safely. With the `AppJoinBuilder.initialize()` method, you've to configure all of the relationship accessors, and it prevents any type of ommission by your mistake.
+By the way, if you've determined to using only the `AppJoinBuilder`, you can configure it much safely. 
+
+With the `AppJoinBuilder.initialize()` method, you have to configure every relationship accessors, and it prevents any type of ommission.
 
 ```typescript
 import safe from "safe-typeorm";
