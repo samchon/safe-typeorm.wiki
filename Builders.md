@@ -177,11 +177,11 @@ export async function test_app_join_builder_initialize(
 ## JsonSelectBuilder
 ![Class Diagram](https://raw.githubusercontent.com/samchon/safe-typeorm/master/assets/designs/class-diagram.png)
 
-In `safe-typeorm`, when you want to load DB records and convert them to a **JSON** data, you don't need to write any `SELECT` or `JOIN` query. You also do not need to consider any performance tuning. Just write down the `ORM -> JSON` conversion plan, then `safe-typeorm` will do everything.
+In `safe-typeorm`, when you want to load DB records and convert them to a **JSON** data, you don't need to write any `SELECT` or `JOIN` query. You also do not need to consider any performance tuning. Just write down the `ORM -> JSON` transform plan, then `safe-typeorm` will do everything.
 
-The `JsonSelectBuilder` is the class doing everything. It will analyze your **JSON** conversion plan, and compose the **JSON** conversion method automatically with the exact **JSON** type what you want. Furthermore, the `JsonSelectBuilder` finds the best (applicataion level) joining plan by itself, when being constructed.
+The `JsonSelectBuilder` is the class doing everything. It will analyze your **JSON** transform plan, and compose the **JSON** transform method automatically with the exact **JSON** type what you want. Furthermore, the `JsonSelectBuilder` finds the best (applicataion level) joining plan by itself, when being constructed.
 
-Below code is an example converting ORM model class instances to JSON data with the `JsonSelectBuilder`. As you can see, there's no special script in the below code, but only the conversion plan is. As I've mentioned, `JsonSelectBuilder` will construct the exact **JSON** type by analyzing your conversion plan. Also, the performance tuning would be done automatically. 
+Below code is an example converting ORM model class instances to JSON data with the `JsonSelectBuilder`. As you can see, there's no special script in the below code, but only the transform plan is. As I've mentioned, `JsonSelectBuilder` will construct the exact **JSON** type by analyzing your transform plan. Also, the performance tuning would be done automatically. 
 
 Therefore, just enjoy the `JsonSelectBuilder` without any worry.
 
