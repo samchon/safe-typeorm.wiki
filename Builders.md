@@ -1,11 +1,11 @@
 ## JoinQueryBuilder
 ![JoinQueryBuilder](https://raw.githubusercontent.com/samchon/safe-typeorm/master/assets/demonstrations/join-query-builder.gif)
 
-With `safe-typeorm`, you can wrte SQL query much safely and conveniently.
+With `safe-typeorm`, you can write SQL query much safely and conveniently.
 
 If you take a mistake when writing an SQL query, the error would be occured in the compilation level. Therefore, you don't need to suffer by runtime error by mistaken SQL query. Also, if you're writing wrong SQL query, the IDE (like VSCode) will warn you with the red underlined emphasizing, to tell you there can be an SQL error.
 
-Also, safe-typeorm supports type hinting with auto-completion when you're writing the SQL query. Therefore, you can write SQL query much faster than before. Of course, the fast-written SQL query would be ensured its safety by the compiler and IDE.
+Also, `safe-typeorm` supports type hinting with auto-completion when you're writing the SQL query. Therefore, you can write SQL query much faster than before. Of course, the fast-written SQL query would be ensured its safety by the compiler and IDE.
 
 Below is entire code of above gif image:
 
@@ -88,7 +88,10 @@ export function demo_join_query_builder_onetime(
             BbsArticleContent.getColumn("created_at", "updated_at"),
 
             BbsArticle.getColumn("AA.writer", "answer_writer"),
-            BbsArticleContent.getColumn("AA.title", "answer_title"),
+            BbsArticleContent.getColumn(
+                ["AA.title", str => `COALESCE(${str}, 'NONE')`], 
+                "answer_title"
+            ),
             BbsArticle.getColumn("AA.created_at", "answer_created_at"),
         ]);
 }
