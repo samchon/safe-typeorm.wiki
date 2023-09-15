@@ -38,6 +38,7 @@ import safe from "safe-typeorm";
  */
 function initialize_bbs_article(group: BbsGroup): BbsArticle {
     return safe.initialize(BbsArticle, {
+        id: safe.DEFAULT,
         group: group,
         category: null,
         // writer: "Samchon",
